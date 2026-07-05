@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #f3ede2;
+  --color-cream-soft: #faf6ee;
+  --color-ink: #2b241c;
+  --color-ink-soft: #6b6155;
+  --color-terracotta: #c4593a;
+  --color-terracotta-deep: #a34329;
+  --color-forest: #3e6b4a;
+  --color-gold: #d9a441;
+  --color-rain: #5b7a99;
+  --color-night: #37415c;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --shadow-card: 0 10px 40px -12px rgba(43, 36, 28, 0.28);
+  --shadow-pill: 0 4px 18px -4px rgba(43, 36, 28, 0.22);
+}
+
+:root {
+  --cream: #f3ede2;
+  --cream-soft: #faf6ee;
+  --ink: #2b241c;
+  --ink-soft: #6b6155;
+  --terracotta: #c4593a;
+  --forest: #3e6b4a;
+  --gold: #d9a441;
+  --card-shadow: var(--shadow-card);
+  --pill-shadow: var(--shadow-pill);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Map markers — Experience Engine mapState contract */
+.lp-marker {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--lp-accent, #d9a441);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lp-accent, #d9a441) 28%, transparent);
+  cursor: pointer;
+  animation: lp-marker-in 0.45s ease both;
+}
+
+.lp-marker-hero {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: var(--lp-accent, #d9a441);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2.5px solid #fff;
+  box-shadow:
+    0 4px 12px -2px rgba(94, 76, 56, 0.4),
+    0 0 0 6px color-mix(in srgb, var(--lp-accent, #d9a441) 26%, transparent);
+  animation: lp-marker-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-marker,
+  .lp-marker-hero,
+  .lp-speech {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lp-glass,
+  .lp-glass-strong {
+    backdrop-filter: none;
+    background: rgba(255, 252, 246, 0.94);
+  }
+}
+
+@keyframes lp-marker-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.lp-dark {
+  color: #2b241c;
+}
+
+.lp-glass {
+  background: rgba(255, 252, 246, 0.82);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 32px -12px rgba(94, 76, 56, 0.22);
+}
+
+.lp-glass-strong {
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px -14px rgba(94, 76, 56, 0.28);
+}
+
+.lp-drawer-accent {
+  transition:
+    box-shadow 0.55s ease,
+    border-color 0.55s ease;
+}
+
+.lp-diorama-sun {
+  animation: lp-sun-pulse 4s ease-in-out infinite;
+}
+
+.lp-diorama-window {
+  animation: lp-window-flicker 3.5s ease-in-out infinite;
+}
+
+@keyframes lp-sun-pulse {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes lp-window-flicker {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  40% {
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-diorama-sun,
+  .lp-diorama-window {
+    animation: none;
+  }
+}
+
+@keyframes lp-marker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Speech bubble anchored on the map — Paris speaks from a place */
+.lp-speech {
+  position: relative;
+  max-width: 190px;
+  padding: 8px 12px 9px;
+  border-radius: 16px;
+  border-bottom-left-radius: 5px;
+  background: rgba(255, 253, 248, 0.96);
+  color: #2b241c;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow:
+    0 10px 28px -10px rgba(94, 76, 56, 0.45),
+    0 0 0 1px rgba(94, 76, 56, 0.08);
+  animation: lp-speech-in 0.55s cubic-bezier(0.34, 1.4, 0.5, 1) 0.9s both;
+  pointer-events: none;
+}
+
+.lp-speech::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 16px;
+  width: 14px;
+  height: 14px;
+  background: rgba(255, 253, 248, 0.96);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  box-shadow: 3px 3px 6px -3px rgba(94, 76, 56, 0.25);
+}
+
+.lp-speech-tag {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lp-accent, #c4593a);
+}
+
+@keyframes lp-speech-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mapboxgl-popup-content {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+}
+
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.language-selector select {
+  appearance: none;
+  border: 1px solid #e0d5c2;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.85);
+  color: #2b241c;
+  padding: 4px 24px 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) calc(50% - 2px),
+    calc(100% - 9px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.language-selector select:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

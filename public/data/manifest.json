@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-07-05T05:34:36.875Z",
+  "layers": [
+    {
+      "id": "cafes",
+      "featureCount": 800,
+      "path": "/data/cafes.geojson"
+    },
+    {
+      "id": "bikes",
+      "featureCount": 1517,
+      "path": "/data/bikes.geojson"
+    },
+    {
+      "id": "trees",
+      "featureCount": 1200,
+      "path": "/data/trees.geojson"
+    },
+    {
+      "id": "parks",
+      "featureCount": 235,
+      "path": "/data/parks.geojson"
+    },
+    {
+      "id": "accessibility",
+      "featureCount": 370,
+      "path": "/data/accessibility.geojson"
+    },
+    {
+      "id": "museums",
+      "featureCount": 92,
+      "path": "/data/museums.geojson"
+    },
+    {
+      "id": "metro",
+      "featureCount": 265,
+      "path": "/data/metro.geojson"
+    },
+    {
+      "id": "noise",
+      "featureCount": 15,
+      "path": "/data/noise.geojson"
+    },
+    {
+      "id": "air-quality",
+      "featureCount": 7,
+      "path": "/data/air-quality.geojson"
+    },
+    {
+      "id": "lighting",
+      "featureCount": 4976,
+      "path": "/data/lighting.geojson"
+    },
+    {
+      "id": "halal",
+      "featureCount": 393,
+      "path": "/data/halal.geojson"
+    },
+    {
+      "id": "metro-accessibility",
+      "featureCount": 41,
+      "path": "/data/metro-accessibility.geojson"
+    }
+  ]
+}
